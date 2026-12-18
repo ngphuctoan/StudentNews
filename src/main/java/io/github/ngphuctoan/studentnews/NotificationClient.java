@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.json.JsonMapper;
 import org.jsoup.Connection;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -24,7 +25,11 @@ public class NotificationClient {
     DurationManager duration = new DurationManager();
 
     void logIn(String studentId, String password) throws IOException {
-        String body = session.newRequest(LOG_IN_URL.toURL()).method(Connection.Method.POST).data("user", studentId).data("pass", password).execute().body();
+        Element element = session.newRequest("https://stdportal.tdtu.edu.vn/Login/Index").get().selectFirst("[name=\"__RequestVerificationToken\"]");
+        assert element != null;
+        String token = element.attr("value");
+
+        String body = session.newRequest(LOG_IN_URL.toURL()).method(Connection.Method.POST).data("__RequestVerificationToken", token).data("user", studentId).data("pass", password).execute().body();
 
         AuthResponse data = mapper.readValue(body, AuthResponse.class);
 
