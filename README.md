@@ -16,7 +16,7 @@ Requirements:
 
 ### Downloading JAR
 
-*(Coming soon)*
+You can find pre-compiled JAR in the [Releases](https://github.com/ngphuctoan/student-news/releases) section.
 
 ### Building manually
 
