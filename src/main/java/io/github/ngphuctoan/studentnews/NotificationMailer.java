@@ -30,7 +30,7 @@ public class NotificationMailer {
         msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(System.getenv("MAIL_TO")));
         msg.setSubject(notification.title());
         String details = notification.details();
-        String content = details != null && details.isBlank() ? details : notification.summary();
+        String content = details != null && !details.isBlank() ? details : notification.summary();
         msg.setContent(content, "text/html; charset=utf-8");
         Transport.send(msg);
     }
