@@ -2,6 +2,11 @@
 
 Application to auto-send student news to email
 
+> [!WARNING]
+>
+> The application is currently in the process of being re-written&mdash;not in Rust :) <br>
+> I will publish the final bug-fix before archiving this
+
 ## Installation
 
 Requirements:
